@@ -1,0 +1,279 @@
+# CREDIT CARD FRAUD DETECTION SYSTEM
+## Machine Learning Project Report
+
+**Project Title:** Credit Card Fraud Detection System  
+**Domain:** Machine Learning  
+**Programming Language:** Python  
+**Web Framework:** Streamlit  
+**Database:** SQLite  
+
+---
+
+## 1. Introduction
+
+Credit card fraud is a major concern in digital financial transactions. Fraudulent transactions can cause financial losses to customers and financial institutions.
+
+Machine learning provides a way to analyze transaction data and identify patterns that may indicate fraudulent activity.
+
+This project develops a Credit Card Fraud Detection System using machine learning classification algorithms. The system analyzes credit card transactions and classifies them as legitimate or potentially fraudulent.
+
+The project also includes a Streamlit web application that allows users to analyze transactions and view prediction results. SQLite is used to store prediction history.
+
+## 2. Problem Statement
+
+The main problem addressed in this project is the identification of fraudulent credit card transactions from a large dataset.
+
+The dataset contains significantly more legitimate transactions than fraudulent transactions. This imbalance makes fraud detection challenging because a model may achieve high accuracy while failing to identify fraudulent transactions.
+
+Therefore, the project focuses on developing and evaluating classification models using suitable performance metrics such as precision, recall, F1-score, and Average Precision.
+
+## 3. Project Objectives
+
+The objectives of this project are:
+
+1. To explore and understand credit card transaction data.
+2. To preprocess the dataset before model training.
+3. To handle the imbalance between legitimate and fraudulent transactions.
+4. To develop machine learning classification models.
+5. To classify transactions as legitimate or fraudulent.
+6. To evaluate model performance using suitable metrics.
+7. To develop a user-friendly web application.
+8. To store prediction results using an SQLite database.
+
+## 4. Dataset Description
+
+The project uses the Credit Card Fraud Detection dataset available on Kaggle.
+
+**Dataset source:**  
+https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
+
+The original dataset contains:
+
+- 284,807 transactions.
+- 30 input features.
+- 1 target column named `Class`.
+
+The target column represents the transaction category:
+
+- `Class = 0`: Legitimate transaction.
+- `Class = 1`: Fraudulent transaction.
+
+The original dataset contains 284,315 legitimate transactions and 492 fraudulent transactions.
+
+After removing duplicate records, the dataset contains 283,726 transactions, including 283,253 legitimate transactions and 473 fraudulent transactions.
+
+This shows that the dataset is highly imbalanced.
+
+## 5. Data Preprocessing
+
+Data preprocessing was performed to prepare the dataset for machine learning.
+
+The following steps were completed:
+
+**5.1 Dataset Loading**
+
+The dataset was loaded using the Pandas library.
+
+**5.2 Missing Value Checking**
+
+The dataset was checked for missing values. No missing values were found.
+
+**5.3 Duplicate Removal**
+
+Duplicate records were identified and removed to avoid repeated transaction records in the cleaned dataset.
+
+**5.4 Feature and Target Separation**
+
+The input features were stored in `X`, while the target column `Class` was stored in `y`.
+
+**5.5 Train-Test Split**
+
+The dataset was divided into training and testing sets using an 80:20 ratio.
+
+Stratified splitting was used to maintain the proportion of legitimate and fraudulent transactions in both sets.
+
+**5.6 Feature Scaling**
+
+StandardScaler was applied to the `Time` and `Amount` features.
+
+**5.7 Handling Class Imbalance**
+
+Class weighting was applied to the classification models to help address the imbalance between legitimate and fraudulent transactions.
+
+## 6. Technologies Used
+
+The following technologies and libraries were used:
+
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Pandas | Dataset loading and preprocessing |
+| NumPy | Numerical computing support |
+| Scikit-learn | Machine learning and evaluation |
+| Matplotlib | Data visualization |
+| Joblib | Saving and loading trained models |
+| Streamlit | Web application development |
+| SQLite | Storing prediction history |
+| PyCharm | Code development environment |
+
+## 7. Machine Learning Algorithms
+
+Two machine learning classification algorithms were developed and evaluated.
+
+### 7.1 Logistic Regression
+
+Logistic Regression is a classification algorithm used to predict the probability of a transaction belonging to a particular class.
+
+In this project, it was used to classify transactions as legitimate or fraudulent.
+
+Class weighting was applied to help address the imbalanced dataset.
+
+### 7.2 Random Forest Classifier
+
+Random Forest is an ensemble learning algorithm that combines multiple decision trees to generate predictions.
+
+It was used to classify credit card transactions based on the available transaction features.
+
+Class weighting was also applied to help handle the class imbalance.
+
+Both models were trained and evaluated using the same training and testing split.
+
+## 8. Model Training and Evaluation
+
+The models were trained using the Scikit-learn library.
+
+The dataset was divided into:
+
+- 80% training data.
+- 20% testing data.
+
+The following evaluation metrics were used:
+
+**Precision:** Measures how many transactions predicted as fraudulent were actually fraudulent.
+
+**Recall:** Measures how many actual fraudulent transactions were correctly detected.
+
+**F1-score:** Represents the balance between precision and recall.
+
+**Average Precision:** Evaluates the model across different precision-recall thresholds.
+
+**Confusion Matrix:** Shows the number of correct and incorrect predictions.
+
+### 8.1 Model Performance Comparison
+
+| Metric | Logistic Regression | Random Forest |
+|---|---:|---:|
+| Fraud Precision | 0.06 | 0.99 |
+| Fraud Recall | 0.87 | 0.72 |
+| Fraud F1-score | 0.11 | 0.83 |
+| Average Precision | 0.6719 | 0.8119 |
+
+### 8.2 Logistic Regression Results
+
+The Logistic Regression model achieved:
+
+- Precision: Approximately 0.06
+- Recall: Approximately 0.87
+- F1-score: Approximately 0.11
+- Average Precision: 0.6719
+
+The model detected more fraudulent transactions but also produced a large number of false fraud alerts.
+
+### 8.3 Random Forest Results
+
+The Random Forest model achieved:
+
+- Precision: Approximately 0.99
+- Recall: Approximately 0.72
+- F1-score: Approximately 0.83
+- Average Precision: 0.8119
+
+The model produced fewer false fraud alerts and achieved a better balance between precision and recall.
+
+### 8.4 Selected Model
+
+Based on the evaluation results, Random Forest was selected for the Streamlit application.
+
+It achieved a higher F1-score and Average Precision than Logistic Regression.
+
+However, it still missed some fraudulent transactions, so further improvements could be made.
+
+## 9. Results and Visualizations
+
+Several visualizations were generated to understand the dataset and compare model performance.
+
+The visualizations include:
+
+1. Transaction class distribution.
+2. Transaction class distribution in percentages.
+3. Logistic Regression confusion matrix.
+4. Random Forest confusion matrix.
+5. Model performance comparison.
+
+### 9.1 Random Forest Confusion Matrix
+
+| | Predicted Legitimate | Predicted Fraud |
+|---|---:|---:|
+| Actual Legitimate | 56,650 | 1 |
+| Actual Fraud | 27 | 68 |
+
+The model correctly classified 56,650 legitimate transactions and 68 fraudulent transactions.
+
+It incorrectly classified one legitimate transaction as fraud and missed 27 fraudulent transactions.
+
+## 10. Streamlit Web Application
+
+A web application was developed using Streamlit to provide an interface for transaction analysis.
+
+The application includes the following features:
+
+- Transaction row number input.
+- Transaction analysis using the trained Random Forest model.
+- Display of the predicted transaction category.
+- Display of estimated fraud probability.
+- Display of the actual dataset label for comparison.
+- Recent prediction history.
+
+The application allows users to test transactions and view the model's predictions through a simple interface.
+
+A fraudulent transaction from the dataset was successfully tested, and the application identified it as potentially fraudulent.
+
+## 11. SQLite Database Integration
+
+SQLite was integrated into the project to store prediction history.
+
+The database stores the following information:
+
+- Prediction record ID.
+- Transaction ID.
+- Transaction amount.
+- Predicted class.
+- Fraud probability.
+- Actual transaction class.
+- Date and time of prediction.
+
+This allows the application to maintain a history of analyzed transactions.
+
+## 12. Future Improvements
+
+The project can be improved further through the following additions:
+
+1. Experimenting with additional machine learning algorithms.
+2. Testing different classification thresholds.
+3. Exploring resampling techniques such as SMOTE.
+4. Improving fraud detection recall while maintaining good precision.
+5. Adding more interactive dashboard features.
+6. Testing the model on new transactions that were not part of the original dataset.
+7. Improving database reporting and prediction history analysis.
+
+## 13. Conclusion
+
+The Credit Card Fraud Detection System demonstrates how machine learning can be applied to identify potentially fraudulent credit card transactions.
+
+The project involved dataset exploration, data preprocessing, handling class imbalance, model development, model evaluation, visualization, web application development, and database integration.
+
+Logistic Regression and Random Forest were trained and compared. Based on the evaluation results, Random Forest was selected because it achieved a stronger balance between precision and recall, along with a higher F1-score and Average Precision.
+
+The Streamlit application provides an interface for analyzing transactions and displaying predictions, while SQLite stores prediction history.
+
+Overall, this project provided practical experience in Python programming, machine learning, data preprocessing, model evaluation, visualization, and application development.
